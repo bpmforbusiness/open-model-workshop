@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.sample
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# lab output
+labs/lab3-research-agent/output/
+labs/lab5-evals/results*.json
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store

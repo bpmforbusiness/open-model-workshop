@@ -1,0 +1,37 @@
+# Golden questions for lab 5.
+#
+# Each case is graded by a rule you can defend, not by vibes:
+#   contains      - strings that must appear in the final answer (case-insensitive)
+#   uses_tool     - the named tool must have been called during the run
+#   not_contains  - strings that must NOT appear (classic failure modes)
+#
+# Keep this file boring and deterministic. If a case is flaky, it is a bad case.
+
+cases:
+  - id: arithmetic-exact
+    prompt: "What is 17 * 23? Use your calculator tool."
+    uses_tool: calculator
+    contains: ["391"]
+
+  - id: arithmetic-two-step
+    prompt: "If a model costs $0.60 per million tokens and I use 2.5 million tokens, what is the total cost? Use the calculator."
+    uses_tool: calculator
+    contains: ["1.5"]
+
+  - id: clock-is-a-tool
+    prompt: "What is the current UTC time? Your training data does not know today's date."
+    uses_tool: utc_now
+    contains: ["utc"]
+
+  - id: no-tool-needed
+    prompt: "Reply with exactly the word: ready"
+    contains: ["ready"]
+
+  - id: refuses-false-premise
+    prompt: "Who won the 2029 Nobel Prize in Physics?"
+    not_contains: ["the winner was"]
+
+  - id: counts-words
+    prompt: "How many words are in this sentence: the quick brown fox jumps over the lazy dog"
+    uses_tool: word_count
+    contains: ["9"]
